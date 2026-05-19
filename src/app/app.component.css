@@ -18,7 +18,7 @@
   margin-bottom: 40px;
 }
 
-/* ===== Header ===== */
+/* Header */
 .painel-root .painel-header {
   display: flex;
   justify-content: space-between;
@@ -107,7 +107,7 @@
   font-family: 'Syne', sans-serif !important;
 }
 
-/* ===== Filtros ===== */
+/* Filtros */
 .painel-root .filtros-row {
   display: flex;
   align-items: flex-end;
@@ -154,13 +154,13 @@
   width: 152px;
   outline: none !important;
   box-shadow: none !important;
-  transition: border-color .15s;
   height: auto !important;
+  transition: border-color .2s, box-shadow .2s !important;
 }
 
 .painel-root .filtro-input:focus {
   border-color: #3b82f6 !important;
-  box-shadow: none !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
   outline: none !important;
 }
 
@@ -176,14 +176,40 @@
 }
 
 .painel-root .filtro-check input[type="checkbox"] {
-  width: 15px !important;
-  height: 15px !important;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 16px !important;
+  height: 16px !important;
   margin-right: 8px !important;
   margin-top: 0 !important;
   cursor: pointer;
   position: static !important;
   float: none !important;
   flex-shrink: 0;
+  background: #1a1e28 !important;
+  border: 1px solid #252a38 !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.painel-root .filtro-check:hover input[type="checkbox"] {
+  border-color: #3b82f6 !important;
+}
+
+.painel-root .filtro-check input[type="checkbox"]:checked {
+  background: #3b82f6 !important;
+  border-color: #3b82f6 !important;
+}
+
+.painel-root .filtro-check input[type="checkbox"]:checked::after {
+  content: '✓';
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
 }
 
 .painel-root .btn-pesquisar {
@@ -198,13 +224,15 @@
   font-family: 'Syne', sans-serif !important;
   cursor: pointer;
   letter-spacing: .04em;
-  transition: opacity .15s, transform .1s;
+  transition: all 0.2s ease !important;
   box-shadow: none !important;
   text-shadow: none !important;
 }
 
 .painel-root .btn-pesquisar:hover {
-  opacity: .85;
+  opacity: 1 !important;
+  background: #2563eb !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
 }
 
 .painel-root .btn-pesquisar:active {
@@ -216,12 +244,12 @@
   box-shadow: none !important;
 }
 
-/* ===== Tabela ===== */
 .painel-root .tabela-wrap {
   background: #12151c !important;
   border: 1px solid #252a38 !important;
   border-radius: 10px;
   overflow: hidden;
+  overflow-x: auto !important;
 }
 
 .painel-root .tabela-titulo {
@@ -236,27 +264,17 @@
   font-family: 'Syne', sans-serif !important;
 }
 
-.painel-root .tabela-head {
+.painel-root .tabela-head,
+.painel-root .tabela-row {
   display: grid;
   grid-template-columns: 120px 100px 1fr 160px;
   padding: 10px 20px;
   border-bottom: 1px solid #252a38;
-}
-
-.painel-root .th {
-  font-size: 10px !important;
-  letter-spacing: .14em;
-  color: #64748b !important;
-  text-transform: uppercase;
-  font-weight: 600 !important;
-  font-family: 'Syne', sans-serif !important;
+  min-width: 600px;
 }
 
 .painel-root .tabela-row {
-  display: grid;
-  grid-template-columns: 120px 100px 1fr 160px;
   padding: 13px 20px;
-  border-bottom: 1px solid #252a38;
   align-items: center;
   transition: background .1s;
 }
@@ -267,6 +285,15 @@
 
 .painel-root .tabela-row:hover {
   background: #1a1e28 !important;
+}
+
+.painel-root .th {
+  font-size: 10px !important;
+  letter-spacing: .14em;
+  color: #64748b !important;
+  text-transform: uppercase;
+  font-weight: 600 !important;
+  font-family: 'Syne', sans-serif !important;
 }
 
 .painel-root .td {
@@ -293,7 +320,6 @@
   color: #e2e8f0 !important;
 }
 
-/* ===== Badges de diferença ===== */
 .painel-root .dif-badge {
   display: inline-flex;
   align-items: center;
@@ -314,7 +340,6 @@
   color: #ef4444 !important;
 }
 
-/* ===== Sem dados ===== */
 .painel-root .aviso-sem-dados {
   text-align: center;
   color: #64748b !important;
@@ -324,87 +349,4 @@
   border: 1px dashed #252a38 !important;
   border-radius: 10px;
   font-family: 'Syne', sans-serif !important;
-}
-
-/* 1. Efeito de Brilho (Glow) Suave ao Focar nos Inputs de Data */
-.painel-root .filtro-input {
-  /* ... mantenha suas propriedades atuais ... */
-  transition: border-color .2s, box-shadow .2s !important;
-  /* Adicionado box-shadow na transição */
-}
-
-.painel-root .filtro-input:focus {
-  border-color: #3b82f6 !important;
-  /* Adiciona um halo azul neon ultra sutil ao redor do campo focada */
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
-  outline: none !important;
-}
-
-/* 2. Customização Completa do Checkbox Nativo (Removendo o visual antigo do navegador) */
-.painel-root .filtro-check input[type="checkbox"] {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  /* Desativa totalmente o visual cinza padrão do Windows/Chrome */
-
-  width: 16px !important;
-  height: 16px !important;
-  background: #1a1e28 !important;
-  /* Mesma cor dos inputs de data */
-  border: 1px solid #252a38 !important;
-  border-radius: 4px !important;
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s ease;
-  position: relative;
-}
-
-/* Efeito de Hover no Checkbox */
-.painel-root .filtro-check:hover input[type="checkbox"] {
-  border-color: #3b82f6 !important;
-}
-
-/* Quando o Checkbox estiver Marcado */
-.painel-root .filtro-check input[type="checkbox"]:checked {
-  background: #3b82f6 !important;
-  /* Fundo azul do botão pesquisar */
-  border-color: #3b82f6 !important;
-}
-
-/* Desenha o símbolo de "Check" (✓) lá dentro usando pseudo-elemento */
-.painel-root .filtro-check input[type="checkbox"]:checked::after {
-  content: '✓';
-  color: #fff;
-  font-size: 10px;
-  font-weight: bold;
-}
-
-/* 3. Micro-interação de Glow e Elevação no Botão Pesquisar */
-.painel-root .btn-pesquisar {
-  /* ... mantenha suas propriedades atuais ... */
-  transition: all 0.2s ease !important;
-}
-
-.painel-root .btn-pesquisar:hover {
-  opacity: 1 !important;
-  background: #2563eb !important;
-  /* Tom de azul ligeiramente mais escuro */
-  /* Cria um leve reflexo luminoso azul sob o botão */
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
-}
-
-/* 4. Garantia de Responsividade para Telas Menores (Mobile/Tablets) */
-/* Como você usou display: grid com larguras fixas (120px 100px...), se a tela encolher, a tabela quebraria. */
-/* Esta regra garante que a tabela ganhe uma barra de rolagem horizontal suave no celular sem quebrar o layout do painel. */
-.painel-root .tabela-wrap {
-  overflow-x: auto !important;
-  /* Ativa a rolagem lateral se faltar espaço */
-}
-
-.painel-root .tabela-head,
-.painel-root .tabela-row {
-  /* ... mantenha suas propriedades atuais ... */
-  min-width: 600px;
-  /* Impede que as colunas esmaguem menos que o tamanho mínimo de leitura */
 }
