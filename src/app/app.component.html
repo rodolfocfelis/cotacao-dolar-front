@@ -1,0 +1,71 @@
+<div class="container py-4">
+
+  <div class="painel-root">
+
+    <div class="painel-header">
+      <div class="header-left">
+        <div class="eyebrow">Mercado de câmbio · USD/BRL</div>
+        <div class="painel-title">Painel de Cotação do Dólar</div>
+      </div>
+      <div class="header-right">
+        <div class="live-badge">
+          <span class="live-dot"></span>Tempo real
+        </div>
+        <div class="cotacao-now">R$ {{ cotacaoAtual | number:'1.4-4' }}</div>
+        <div class="cotacao-label">Cotação comercial atual</div>
+      </div>
+    </div>
+
+    <div class="filtros-row">
+      <div class="filtro-grupo">
+        <label for="dataInicial" class="filtro-label">Data Inicial</label>
+        <input id="dataInicial" type="date" class="filtro-input" [max]="maxDate" [(ngModel)]="dataInicialInput">
+      </div>
+
+      <div class="filtro-grupo">
+        <label for="dataFinal" class="filtro-label">Data Final</label>
+        <input id="dataFinal" type="date" class="filtro-input" [max]="maxDate" [(ngModel)]="dataFinalInput">
+      </div>
+
+      <label class="filtro-check" for="checkMenores">
+        <input type="checkbox" id="checkMenores" [(ngModel)]="apenasMenores">
+        Apenas menores que a atual
+      </label>
+
+      <button type="button" class="btn-pesquisar" (click)="pesquisar()">
+        Pesquisar
+      </button>
+    </div>
+
+    <div class="tabela-wrap" *ngIf="cotacaoPorPeriodoLista.length > 0; else semDados">
+      <div class="tabela-titulo">Histórico de cotações no período</div>
+
+      <div class="tabela-head">
+        <span class="th">Data</span>
+        <span class="th">Hora</span>
+        <span class="th">Preço de compra</span>
+        <span class="th">Diferença p/ atual</span>
+      </div>
+
+      <div class="tabela-body">
+        <div class="tabela-row" *ngFor="let item of cotacaoPorPeriodoLista">
+          <span class="td td-mono">{{ item.data }}</span>
+          <span class="td td-hora">{{ item.hora }}</span>
+          <span class="td td-preco">R$ {{ item.preco | number:'1.4-4' }}</span>
+          <span class="td">
+            <span class="dif-badge" [ngClass]="calcularDiferenca(item.preco) <= 0 ? 'badge-down' : 'badge-up'">
+              {{ calcularDiferenca(item.preco) > 0 ? '+' : '' }}{{ calcularDiferenca(item.preco) | number:'1.4-4' }}
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #semDados>
+      <div class="aviso-sem-dados">
+        Nenhuma cotação encontrada para o período selecionado. Ajuste as datas e pesquise novamente.
+      </div>
+    </ng-template>
+
+  </div>
+</div>

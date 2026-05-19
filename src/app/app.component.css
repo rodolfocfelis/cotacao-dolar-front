@@ -1,0 +1,410 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@400;600;700&display=swap');
+
+:host {
+  display: block;
+  background-color: #030712 !important;
+  min-height: 100vh;
+}
+
+.painel-root {
+  background: #0a0c10 !important;
+  padding: 28px !important;
+  font-family: 'Syne', sans-serif !important;
+  color: #e2e8f0 !important;
+  box-sizing: border-box;
+  border-radius: 16px !important;
+  border: 1px solid #1f293d !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5) !important;
+  margin-bottom: 40px;
+}
+
+/* ===== Header ===== */
+.painel-root .painel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #252a38;
+}
+
+.painel-root .eyebrow {
+  font-size: 10px !important;
+  letter-spacing: .18em;
+  color: #64748b !important;
+  text-transform: uppercase;
+  margin-bottom: 8px !important;
+  font-family: 'Syne', sans-serif !important;
+  font-weight: 400 !important;
+}
+
+.painel-root .painel-title {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #e2e8f0 !important;
+  margin: 0 !important;
+  font-family: 'Syne', sans-serif !important;
+  line-height: 1.25 !important;
+}
+
+.painel-root .header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.painel-root .live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px !important;
+  color: #22c55e !important;
+  letter-spacing: .08em;
+  background: #0f2d1a !important;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(34, 197, 94, .25) !important;
+  margin-bottom: 8px !important;
+  font-family: 'Syne', sans-serif !important;
+}
+
+.painel-root .live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  display: inline-block;
+  flex-shrink: 0;
+  animation: pulseDot 1.5s infinite;
+}
+
+@keyframes pulseDot {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .3;
+  }
+}
+
+.painel-root .cotacao-now {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 28px !important;
+  font-weight: 600 !important;
+  color: #f59e0b !important;
+  margin: 0 0 4px !important;
+  line-height: 1.2 !important;
+}
+
+.painel-root .cotacao-label {
+  font-size: 11px !important;
+  color: #64748b !important;
+  text-align: right;
+  margin: 0 !important;
+  font-family: 'Syne', sans-serif !important;
+}
+
+/* ===== Filtros ===== */
+.painel-root .filtros-row {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  background: #12151c !important;
+  border: 1px solid #252a38 !important;
+  border-radius: 10px;
+  padding: 16px !important;
+  margin-bottom: 24px !important;
+}
+
+.painel-root .filtros-row>* {
+  margin-right: 12px;
+  margin-top: 4px;
+}
+
+.painel-root .filtros-row>*:last-child {
+  margin-right: 0;
+}
+
+.painel-root .filtro-grupo {
+  display: flex;
+  flex-direction: column;
+}
+
+.painel-root .filtro-label {
+  font-size: 10px !important;
+  letter-spacing: .12em;
+  color: #64748b !important;
+  text-transform: uppercase;
+  margin-bottom: 6px !important;
+  font-family: 'Syne', sans-serif !important;
+  font-weight: 600 !important;
+}
+
+.painel-root .filtro-input {
+  background: #1a1e28 !important;
+  border: 1px solid #252a38 !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+  color: #e2e8f0 !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  width: 152px;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: border-color .15s;
+  height: auto !important;
+}
+
+.painel-root .filtro-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.painel-root .filtro-check {
+  display: flex !important;
+  align-items: center;
+  font-size: 13px !important;
+  color: #64748b !important;
+  cursor: pointer;
+  padding-bottom: 2px;
+  font-family: 'Syne', sans-serif !important;
+  margin-bottom: 0 !important;
+}
+
+.painel-root .filtro-check input[type="checkbox"] {
+  width: 15px !important;
+  height: 15px !important;
+  margin-right: 8px !important;
+  margin-top: 0 !important;
+  cursor: pointer;
+  position: static !important;
+  float: none !important;
+  flex-shrink: 0;
+}
+
+.painel-root .btn-pesquisar {
+  margin-left: auto;
+  background: #3b82f6 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 10px 22px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  font-family: 'Syne', sans-serif !important;
+  cursor: pointer;
+  letter-spacing: .04em;
+  transition: opacity .15s, transform .1s;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.painel-root .btn-pesquisar:hover {
+  opacity: .85;
+}
+
+.painel-root .btn-pesquisar:active {
+  transform: scale(.98);
+}
+
+.painel-root .btn-pesquisar:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ===== Tabela ===== */
+.painel-root .tabela-wrap {
+  background: #12151c !important;
+  border: 1px solid #252a38 !important;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.painel-root .tabela-titulo {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  padding: 14px 20px !important;
+  border-bottom: 1px solid #252a38;
+  margin: 0 !important;
+  font-family: 'Syne', sans-serif !important;
+}
+
+.painel-root .tabela-head {
+  display: grid;
+  grid-template-columns: 120px 100px 1fr 160px;
+  padding: 10px 20px;
+  border-bottom: 1px solid #252a38;
+}
+
+.painel-root .th {
+  font-size: 10px !important;
+  letter-spacing: .14em;
+  color: #64748b !important;
+  text-transform: uppercase;
+  font-weight: 600 !important;
+  font-family: 'Syne', sans-serif !important;
+}
+
+.painel-root .tabela-row {
+  display: grid;
+  grid-template-columns: 120px 100px 1fr 160px;
+  padding: 13px 20px;
+  border-bottom: 1px solid #252a38;
+  align-items: center;
+  transition: background .1s;
+}
+
+.painel-root .tabela-row:last-child {
+  border-bottom: none;
+}
+
+.painel-root .tabela-row:hover {
+  background: #1a1e28 !important;
+}
+
+.painel-root .td {
+  font-size: 13px !important;
+  color: #e2e8f0 !important;
+  font-family: 'Syne', sans-serif !important;
+}
+
+.painel-root .td-mono {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 13px !important;
+  color: #e2e8f0 !important;
+}
+
+.painel-root .td-hora {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 12px !important;
+  color: #64748b !important;
+}
+
+.painel-root .td-preco {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-weight: 600 !important;
+  color: #e2e8f0 !important;
+}
+
+/* ===== Badges de diferença ===== */
+.painel-root .dif-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.painel-root .badge-down {
+  background: #0f2d1a !important;
+  color: #22c55e !important;
+}
+
+.painel-root .badge-up {
+  background: #2d0f0f !important;
+  color: #ef4444 !important;
+}
+
+/* ===== Sem dados ===== */
+.painel-root .aviso-sem-dados {
+  text-align: center;
+  color: #64748b !important;
+  font-size: 14px !important;
+  padding: 40px 20px;
+  background: #12151c !important;
+  border: 1px dashed #252a38 !important;
+  border-radius: 10px;
+  font-family: 'Syne', sans-serif !important;
+}
+
+/* 1. Efeito de Brilho (Glow) Suave ao Focar nos Inputs de Data */
+.painel-root .filtro-input {
+  /* ... mantenha suas propriedades atuais ... */
+  transition: border-color .2s, box-shadow .2s !important;
+  /* Adicionado box-shadow na transição */
+}
+
+.painel-root .filtro-input:focus {
+  border-color: #3b82f6 !important;
+  /* Adiciona um halo azul neon ultra sutil ao redor do campo focada */
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+  outline: none !important;
+}
+
+/* 2. Customização Completa do Checkbox Nativo (Removendo o visual antigo do navegador) */
+.painel-root .filtro-check input[type="checkbox"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  /* Desativa totalmente o visual cinza padrão do Windows/Chrome */
+
+  width: 16px !important;
+  height: 16px !important;
+  background: #1a1e28 !important;
+  /* Mesma cor dos inputs de data */
+  border: 1px solid #252a38 !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+/* Efeito de Hover no Checkbox */
+.painel-root .filtro-check:hover input[type="checkbox"] {
+  border-color: #3b82f6 !important;
+}
+
+/* Quando o Checkbox estiver Marcado */
+.painel-root .filtro-check input[type="checkbox"]:checked {
+  background: #3b82f6 !important;
+  /* Fundo azul do botão pesquisar */
+  border-color: #3b82f6 !important;
+}
+
+/* Desenha o símbolo de "Check" (✓) lá dentro usando pseudo-elemento */
+.painel-root .filtro-check input[type="checkbox"]:checked::after {
+  content: '✓';
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* 3. Micro-interação de Glow e Elevação no Botão Pesquisar */
+.painel-root .btn-pesquisar {
+  /* ... mantenha suas propriedades atuais ... */
+  transition: all 0.2s ease !important;
+}
+
+.painel-root .btn-pesquisar:hover {
+  opacity: 1 !important;
+  background: #2563eb !important;
+  /* Tom de azul ligeiramente mais escuro */
+  /* Cria um leve reflexo luminoso azul sob o botão */
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+}
+
+/* 4. Garantia de Responsividade para Telas Menores (Mobile/Tablets) */
+/* Como você usou display: grid com larguras fixas (120px 100px...), se a tela encolher, a tabela quebraria. */
+/* Esta regra garante que a tabela ganhe uma barra de rolagem horizontal suave no celular sem quebrar o layout do painel. */
+.painel-root .tabela-wrap {
+  overflow-x: auto !important;
+  /* Ativa a rolagem lateral se faltar espaço */
+}
+
+.painel-root .tabela-head,
+.painel-root .tabela-row {
+  /* ... mantenha suas propriedades atuais ... */
+  min-width: 600px;
+  /* Impede que as colunas esmaguem menos que o tamanho mínimo de leitura */
+}
